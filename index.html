@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StudyHub — free notes, NCERT PDFs, video lectures and study tools. Plus a free Pomodoro timer, percentage calculator and flashcards, right in the page.">
+  <title>StudyHub — Free Notes, Lectures &amp; Study Tools</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="StudyHub home"><span class="brand-mark">📚</span><span>Study<b>Hub</b></span></a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#tools">Study tools</a><a href="#browse">Browse sites</a><a href="#tips">Study tips</a>
+    </nav>
+    <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle light and dark theme">☀️ Theme</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">100% free · Official sites only · No paid subscriptions needed</p>
+      <h1>Study smarter.<br><span class="grad">Pay nothing.</span></h1>
+      <p class="lede">Free NCERT books &amp; notes, video lectures, maths &amp; science practice — plus a study timer, percentage calculator and flashcards that work right here on this page.</p>
+      <div class="hero-search">
+        <label class="sr-only" for="heroSearch">Search study sites</label>
+        <input id="heroSearch" type="search" placeholder='Search… try "ncert", "maths", "physics", "english"' autocomplete="off">
+        <button id="surpriseBtn" class="btn primary" type="button">🎲 Surprise me</button>
+      </div>
+      <div class="stats" id="stats" aria-label="Catalogue statistics"></div>
+      <div class="quick-links" aria-label="Popular categories">
+        <a href="#browse" data-quick="Notes &amp; PDFs">📄 Notes &amp; PDFs</a>
+        <a href="#browse" data-quick="Video Lectures">🎬 Video lectures</a>
+        <a href="#browse" data-quick="Maths &amp; Science">🔬 Maths &amp; science</a>
+        <a href="#browse" data-quick="English &amp; Exams">✏️ English &amp; exams</a>
+        <a href="#tools">⏱️ Study tools ↓</a>
+      </div>
+    </section>
+
+    <!-- ===== IN-SITE STUDY TOOLS ===== -->
+    <section id="tools" class="section">
+      <div class="section-head"><div><h2>⏱️ Study tools — use them right here</h2><p class="muted">No sign-up. Everything runs in this page and works offline.</p></div></div>
+
+      <div class="tools-grid">
+        <!-- Pomodoro -->
+        <article class="panel tool-panel">
+          <h3>🍅 Pomodoro Timer</h3>
+          <p class="muted small">Study 25 minutes, rest 5. Repeat.</p>
+          <div id="pomoMode" class="pomo-mode">Focus time</div>
+          <div id="pomoTime" class="pomo-time">25:00</div>
+          <div class="progress"><div id="pomoBar"></div></div>
+          <div class="tool-actions">
+            <button id="pomoStartBtn" class="btn primary" type="button">▶ Start</button>
+            <button id="pomoResetBtn" class="btn" type="button">↺ Reset</button>
+          </div>
+          <p class="muted small">Sessions completed: <b id="pomoSessions">0</b></p>
+        </article>
+
+        <!-- Calculators -->
+        <article class="panel tool-panel">
+          <h3>🧮 Percentage &amp; CGPA Calculator</h3>
+          <label class="field">Marks obtained <input id="pctObt" type="number" min="0" placeholder="e.g. 450"></label>
+          <label class="field">Total marks <input id="pctTotal" type="number" min="1" placeholder="e.g. 500"></label>
+          <button id="pctBtn" class="btn primary" type="button">Calculate %</button>
+          <p id="pctResult" class="result" aria-live="polite"></p>
+          <hr class="sep">
+          <label class="field">CGPA (to % × 9.5) <input id="cgpaInput" type="number" step="0.01" min="0" max="10" placeholder="e.g. 8.5"></label>
+          <button id="cgpaBtn" class="btn" type="button">Convert to %</button>
+          <p id="cgpaResult" class="result" aria-live="polite"></p>
+        </article>
+
+        <!-- Flashcards -->
+        <article class="panel tool-panel">
+          <h3>🃏 Flashcards</h3>
+          <p class="muted small">Click the card to flip it.</p>
+          <div id="flashCard" class="flashcard" tabindex="0" role="button" aria-label="Flashcard, activate to flip">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-face flash-front"><span id="flashQ">Question</span></div>
+              <div class="flash-face flash-back"><span id="flashA">Answer</span></div>
+            </div>
+          </div>
+          <div class="tool-actions">
+            <button id="flashPrev" class="btn" type="button">← Prev</button>
+            <span id="flashCount" class="muted small"></span>
+            <button id="flashNext" class="btn" type="button">Next →</button>
+            <button id="flashShuffle" class="btn" type="button">🔀 Shuffle</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CATALOGUE ===== -->
+    <section id="browse" class="section">
+      <div class="section-head">
+        <div><h2>Browse free study sites</h2><p id="resultCount" class="muted">Loading…</p></div>
+        <label class="sort">Sort
+          <select id="sortSel">
+            <option value="featured">Featured</option><option value="az">Name A–Z</option><option value="free">100% free first</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="categoryBar" class="pills" role="tablist" aria-label="Filter by category"></div>
+
+      <div class="filters">
+        <button class="chip active" data-type="all" type="button">All</button>
+        <button class="chip" data-type="100% Free" type="button">🆓 Truly 100% free</button>
+        <button class="chip" id="favToggle" type="button" aria-pressed="false">⭐ Favourites only</button>
+      </div>
+
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">🔍</div><h3>Nothing matched that search</h3>
+        <p>Try a shorter word — “maths”, “pdf”, “english” — or clear the filters.</p>
+        <button id="clearBtn" class="btn primary" type="button">Clear search &amp; filters</button>
+      </div>
+    </section>
+
+    <section class="section two-col" id="tips">
+      <article class="panel">
+        <h2>🚀 Study smarter — quick plan</h2>
+        <ul>
+          <li><b>Daily:</b> 25-min Pomodoro on NCERT + one Khan Academy practice set.</li>
+          <li><b>Weak chapter?</b> Watch CrashCourse / Physics Wallah one-shot, then flashcards.</li>
+          <li><b>Before exams:</b> IndiaBIX aptitude daily test + previous-year papers on NCERT.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>🛡️ Good to know</h2>
+        <ul>
+          <li>Every button here goes to the <b>official free site</b> — this page hosts no files.</li>
+          <li>Tools labelled “Free tier” (like Quizlet) work free with some limits.</li>
+          <li>CGPA → % here uses the common × 9.5 formula; your board’s rule may differ slightly.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>📚 StudyHub</b> — a curated bookmark page for free study websites, with study tools built in. Every button links to the official site.</p>
+    <p class="muted">Minimal &amp; clean. The tools on this page work offline; the linked study sites need internet.</p>
+  </footer>
+
+  <dialog id="detailModal" aria-labelledby="modalTitle">
+    <button id="modalClose" class="modal-x" type="button" aria-label="Close">✕</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/tools.js"></script>
+</body>
+</html>
