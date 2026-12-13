@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StudyHub — free notes, NCERT PDFs, video lectures and study tools. Plus a free Pomodoro timer, percentage calculator and flashcards, right in the page.">
-  <title>StudyHub — Free Notes, Lectures &amp; Study Tools</title>
+  <meta name="description" content="StudyHub — India's free study companion: NCERT PDFs, video lectures, practice sites, plus a Pomodoro timer, percentage calculator and flashcards built in. 100% free, forever.">
+  <title>StudyHub — Study Smarter. Pay Nothing. | Free Notes, Lectures &amp; Study Tools</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -12,37 +12,108 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="StudyHub home"><span class="brand-mark">📚</span><span>Study<b>Hub</b></span></a>
     <nav class="topnav" aria-label="Main">
-      <a href="#tools">Study tools</a><a href="#browse">Browse sites</a><a href="#tips">Study tips</a>
+      <a href="#why">Why StudyHub</a><a href="#features">Features</a><a href="#tools">Study Tools</a><a href="#browse">Free Sites</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
     <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle light and dark theme">☀️ Theme</button>
+    <a class="btn primary nav-cta" href="#tools">Start Studying Free</a>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">100% free · Official sites only · No paid subscriptions needed</p>
-      <h1>Study smarter.<br><span class="grad">Pay nothing.</span></h1>
-      <p class="lede">Free NCERT books &amp; notes, video lectures, maths &amp; science practice — plus a study timer, percentage calculator and flashcards that work right here on this page.</p>
-      <div class="hero-search">
-        <label class="sr-only" for="heroSearch">Search study sites</label>
-        <input id="heroSearch" type="search" placeholder='Search… try "ncert", "maths", "physics", "english"' autocomplete="off">
-        <button id="surpriseBtn" class="btn primary" type="button">🎲 Surprise me</button>
+    <!-- ===== HERO ===== -->
+    <section class="hero-pro">
+      <div class="hero-pro-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">📚 For Class 6–12 · Boards · JEE · NEET · Placements</p>
+          <h1>Study smarter.<br><span class="grad">Pay nothing.</span></h1>
+          <p class="lede">India's free study companion — NCERT books, video lectures and practice sites in one place, with a Pomodoro timer, percentage calculator and flashcards built right in. No fees. No sign-up walls. Just open and study.</p>
+          <div class="hero-ctas">
+            <a class="btn primary big" href="#tools">▶ Start Studying Free</a>
+            <a class="btn big" href="#browse">Browse Free Sites</a>
+          </div>
+          <div class="stats left" id="stats" aria-label="Catalogue statistics"></div>
+          <p class="muted small trust">Trusted free sources inside: NCERT · Khan Academy · MIT OCW · PhET · OpenStax</p>
+        </div>
+        <div class="phone-wrap" aria-hidden="true">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-brand">📚 StudyHub</div>
+              <div class="mini-card">
+                <div class="mini-label">🍅 Pomodoro</div>
+                <div class="mini-time">25:00</div>
+                <div class="mini-bar"><i style="width:38%"></i></div>
+                <div class="mini-btn">▶ Start focus</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">🃏 Flashcard</div>
+                <p class="mini-q">Powerhouse of the cell?</p>
+                <p class="mini-a">Mitochondria ⚡</p>
+              </div>
+              <div class="mini-card">
+                <div class="mini-label">🧮 Your score</div>
+                <p class="mini-q">450 / 500 = <b>90% · A+</b></p>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge fb1">🆓 ₹0 forever</div>
+          <div class="float-badge fb2">⭐ Saved offline</div>
+        </div>
       </div>
-      <div class="stats" id="stats" aria-label="Catalogue statistics"></div>
-      <div class="quick-links" aria-label="Popular categories">
-        <a href="#browse" data-quick="Notes &amp; PDFs">📄 Notes &amp; PDFs</a>
-        <a href="#browse" data-quick="Video Lectures">🎬 Video lectures</a>
-        <a href="#browse" data-quick="Maths &amp; Science">🔬 Maths &amp; science</a>
-        <a href="#browse" data-quick="English &amp; Exams">✏️ English &amp; exams</a>
-        <a href="#tools">⏱️ Study tools ↓</a>
+      <div class="hero-search-wrap">
+        <div class="hero-search">
+          <label class="sr-only" for="heroSearch">Search study sites</label>
+          <input id="heroSearch" type="search" placeholder='Search… try "ncert", "maths", "physics", "english"' autocomplete="off">
+          <button id="surpriseBtn" class="btn primary" type="button">🎲 Surprise me</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHOOSE WHAT TO STUDY ===== -->
+    <section class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Pick your path</p>
+        <h2>Choose what you want to study</h2>
+        <p class="muted">Everything below is free — open any card and start learning in seconds.</p>
+      </div>
+      <div class="choose-grid">
+        <a class="choose-card" href="#browse" data-quick="Notes &amp; PDFs"><span class="choose-icon">📄</span><h3>Notes &amp; PDFs</h3><p>Official NCERT books and free textbooks for every chapter.</p><span class="choose-link">Open notes →</span></a>
+        <a class="choose-card" href="#browse" data-quick="Video Lectures"><span class="choose-icon">🎬</span><h3>Video Lectures</h3><p>JEE, NEET and board one-shots plus world-class lessons.</p><span class="choose-link">Watch lessons →</span></a>
+        <a class="choose-card" href="#browse" data-quick="Maths &amp; Science"><span class="choose-icon">🔬</span><h3>Maths &amp; Science Labs</h3><p>Interactive simulations and calculators — learn by doing.</p><span class="choose-link">Start practising →</span></a>
+        <a class="choose-card" href="#tools"><span class="choose-icon">⏱️</span><h3>Today's Focus</h3><p>25-minute Pomodoro sessions with flashcards to revise faster.</p><span class="choose-link">Start timer →</span></a>
+      </div>
+    </section>
+
+    <!-- ===== WHY STUDYHUB (COMPARISON) ===== -->
+    <section id="why" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Why StudyHub</p>
+        <h2>Look beyond the price tag.</h2>
+        <p class="muted">Most study apps charge every month. StudyHub puts the best free resources — and the tools — in one page.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th></th><th>Other study apps &amp; tuition</th><th class="us-col">StudyHub</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly fees</td><td><span class="x">✕</span> ₹999–₹4,999 / month</td><td class="us"><span class="tick">✓</span> ₹0 — free forever</td></tr>
+            <tr><td>Notes &amp; PDFs</td><td><span class="x">✕</span> Locked behind payment</td><td class="us"><span class="tick">✓</span> NCERT &amp; textbooks, free PDFs</td></tr>
+            <tr><td>Study timer &amp; calculator</td><td><span class="x">✕</span> Separate paid apps</td><td class="us"><span class="tick">✓</span> Built in — timer, % &amp; CGPA calc, flashcards</td></tr>
+            <tr><td>Sign-up walls</td><td><span class="x">✕</span> Account needed for everything</td><td class="us"><span class="tick">✓</span> No sign-up. Open and study</td></tr>
+            <tr><td>One place for everything</td><td><span class="x">✕</span> 10 apps, 10 passwords</td><td class="us"><span class="tick">✓</span> Notes, videos, practice — one page</td></tr>
+            <tr><td>Works on any device</td><td><span class="x">✕</span> Big app downloads</td><td class="us"><span class="tick">✓</span> Runs in the browser, even weak phones</td></tr>
+            <tr><td>Your progress &amp; favourites</td><td><span class="x">✕</span> Paid “pro” feature</td><td class="us"><span class="tick">✓</span> Free ⭐ favourites &amp; session counter</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="offer-banner">
+        <div><h3>🎉 100% Free — no premium needed</h3><p>Every tool and every site on StudyHub is free. We simply collect the best official free resources in one place.</p></div>
+        <a class="btn primary big" href="#tools">Start Free →</a>
       </div>
     </section>
 
     <!-- ===== IN-SITE STUDY TOOLS ===== -->
-    <section id="tools" class="section">
+    <section id="tools" class="section" data-reveal>
       <div class="section-head"><div><h2>⏱️ Study tools — use them right here</h2><p class="muted">No sign-up. Everything runs in this page and works offline.</p></div></div>
-
       <div class="tools-grid">
-        <!-- Pomodoro -->
         <article class="panel tool-panel">
           <h3>🍅 Pomodoro Timer</h3>
           <p class="muted small">Study 25 minutes, rest 5. Repeat.</p>
@@ -56,7 +127,6 @@
           <p class="muted small">Sessions completed: <b id="pomoSessions">0</b></p>
         </article>
 
-        <!-- Calculators -->
         <article class="panel tool-panel">
           <h3>🧮 Percentage &amp; CGPA Calculator</h3>
           <label class="field">Marks obtained <input id="pctObt" type="number" min="0" placeholder="e.g. 450"></label>
@@ -69,7 +139,6 @@
           <p id="cgpaResult" class="result" aria-live="polite"></p>
         </article>
 
-        <!-- Flashcards -->
         <article class="panel tool-panel">
           <h3>🃏 Flashcards</h3>
           <p class="muted small">Click the card to flip it.</p>
@@ -89,8 +158,24 @@
       </div>
     </section>
 
+    <!-- ===== FEATURES ===== -->
+    <section id="features" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Everything included</p>
+        <h2>One page. Every study superpower.</h2>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card"><div class="choose-icon">🍅</div><h3>Focus Timer</h3><p>25-min Pomodoro sessions with a session counter and a beep when your break starts.</p></article>
+        <article class="feature-card"><div class="choose-icon">🧮</div><h3>Score Calculators</h3><p>Percentage, grade and CGPA-to-% instantly — no searching formulas again.</p></article>
+        <article class="feature-card"><div class="choose-icon">🃏</div><h3>Flashcards</h3><p>Flip, shuffle and revise key facts from science, maths and English in seconds.</p></article>
+        <article class="feature-card"><div class="choose-icon">📄</div><h3>Free NCERT PDFs</h3><p>Official textbooks for Classes 1–12 in Hindi and English, chapter-wise.</p></article>
+        <article class="feature-card"><div class="choose-icon">🎬</div><h3>Video Lectures</h3><p>JEE/NEET one-shots, board revisions and world-class lessons — all free.</p></article>
+        <article class="feature-card"><div class="choose-icon">⭐</div><h3>Favourites</h3><p>Star your go-to sites and find them instantly next time, saved in your browser.</p></article>
+      </div>
+    </section>
+
     <!-- ===== CATALOGUE ===== -->
-    <section id="browse" class="section">
+    <section id="browse" class="section" data-reveal>
       <div class="section-head">
         <div><h2>Browse free study sites</h2><p id="resultCount" class="muted">Loading…</p></div>
         <label class="sort">Sort
@@ -99,15 +184,12 @@
           </select>
         </label>
       </div>
-
       <div id="categoryBar" class="pills" role="tablist" aria-label="Filter by category"></div>
-
       <div class="filters">
         <button class="chip active" data-type="all" type="button">All</button>
         <button class="chip" data-type="100% Free" type="button">🆓 Truly 100% free</button>
         <button class="chip" id="favToggle" type="button" aria-pressed="false">⭐ Favourites only</button>
       </div>
-
       <div id="grid" class="grid" aria-live="polite"></div>
       <div id="empty" class="empty hidden">
         <div class="empty-icon">🔍</div><h3>Nothing matched that search</h3>
@@ -116,29 +198,119 @@
       </div>
     </section>
 
-    <section class="section two-col" id="tips">
+    <!-- ===== STUDENT LOVE ===== -->
+    <section id="students" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Student love</p>
+        <h2>Your love and support keep us free.</h2>
+        <p class="muted small">Sample reviews shown as placeholders — replace these with real student messages anytime.</p>
+      </div>
+      <div class="love-grid">
+        <article class="love-card"><p>“NCERT PDF + timer on one page. My whole study routine is just this tab now.”</p><footer>— Aarav · Class 11 <span class="sample-tag">Sample</span></footer></article>
+        <article class="love-card"><p>“Percentage calculator saved me before result day. Bookmarked instantly.”</p><footer>— Priya · Class 10 <span class="sample-tag">Sample</span></footer></article>
+        <article class="love-card"><p>“Free one-shot lectures + flashcards actually made revision fun. No fees at all!”</p><footer>— Rohan · JEE Aspirant <span class="sample-tag">Sample</span></footer></article>
+        <article class="love-card"><p>“Works on my old phone. No app download, no sign-up. Perfect.”</p><footer>— Sneha · Class 12 <span class="sample-tag">Sample</span></footer></article>
+        <article class="love-card"><p>“Shared it in our class WhatsApp group — half the class uses it daily now.”</p><footer>— Kabir · Class 9 <span class="sample-tag">Sample</span></footer></article>
+        <article class="love-card"><p>“Pomodoro sessions counter keeps me honest. 6 sessions yesterday!”</p><footer>— Ananya · NEET Aspirant <span class="sample-tag">Sample</span></footer></article>
+      </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="pricing" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Free forever. Really.</h2>
+        <p class="muted">No trials that secretly charge you. No “premium” lock on notes.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card featured-price">
+          <div class="price-badge">Most students pick this</div>
+          <h3>📚 StudyHub</h3>
+          <p class="price-line"><span class="price-amt">₹0</span> <span class="muted">forever</span></p>
+          <ul>
+            <li>✓ All 19 free study sites</li>
+            <li>✓ Pomodoro timer + calculator + flashcards</li>
+            <li>✓ No sign-up, no ads inside tools</li>
+            <li>✓ Favourites saved in your browser</li>
+          </ul>
+          <a class="btn primary big" href="#tools">Start Free →</a>
+        </article>
+        <article class="price-card">
+          <h3>🏫 Typical Paid Courses</h3>
+          <p class="price-line"><span class="price-amt">₹999+</span> <span class="muted">/ month</span></p>
+          <ul>
+            <li>✕ Monthly subscription pressure</li>
+            <li>✕ Notes locked until payment</li>
+            <li>✕ Timer/calculator in other apps</li>
+            <li>✕ Auto-renew traps</li>
+          </ul>
+          <a class="btn big" href="#why">See comparison</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== FAQ + TIPS ===== -->
+    <section id="faq" class="section two-col" data-reveal>
       <article class="panel">
-        <h2>🚀 Study smarter — quick plan</h2>
-        <ul>
-          <li><b>Daily:</b> 25-min Pomodoro on NCERT + one Khan Academy practice set.</li>
-          <li><b>Weak chapter?</b> Watch CrashCourse / Physics Wallah one-shot, then flashcards.</li>
-          <li><b>Before exams:</b> IndiaBIX aptitude daily test + previous-year papers on NCERT.</li>
-        </ul>
+        <h2>❓ Frequently asked questions</h2>
+        <details class="faq-item"><summary>Is StudyHub really free?</summary><p>Yes. Every tool on this page is free, and every linked site is its official free version. A few sites (like Quizlet) have optional paid extras — those are labelled “Free tier”.</p></details>
+        <details class="faq-item"><summary>Do I need to create an account?</summary><p>No. There is no sign-up at all. Your favourites are simply saved in your own browser.</p></details>
+        <details class="faq-item"><summary>Which classes and exams does it help?</summary><p>Classes 6–12 boards (CBSE/ICSE/state), JEE, NEET, olympiads and college basics — plus English and placement aptitude practice.</p></details>
+        <details class="faq-item"><summary>Does it work offline?</summary><p>The timer, calculator and flashcards work offline. The linked study websites need internet.</p></details>
+        <details class="faq-item"><summary>How is CGPA converted to %?</summary><p>Using the common formula % ≈ CGPA × 9.5. Your board or university may use a slightly different rule — always check theirs.</p></details>
       </article>
-      <article class="panel">
-        <h2>🛡️ Good to know</h2>
-        <ul>
-          <li>Every button here goes to the <b>official free site</b> — this page hosts no files.</li>
-          <li>Tools labelled “Free tier” (like Quizlet) work free with some limits.</li>
-          <li>CGPA → % here uses the common × 9.5 formula; your board’s rule may differ slightly.</li>
-        </ul>
-      </article>
+      <div>
+        <article class="panel" id="tips">
+          <h2>🚀 Study smarter — quick plan</h2>
+          <ul>
+            <li><b>Daily:</b> 25-min Pomodoro on NCERT + one Khan Academy practice set.</li>
+            <li><b>Weak chapter?</b> Watch a one-shot lecture, then revise with flashcards.</li>
+            <li><b>Before exams:</b> IndiaBIX aptitude daily test + previous-year papers.</li>
+          </ul>
+        </article>
+        <article class="panel" style="margin-top:1rem">
+          <h2>🛡️ Good to know</h2>
+          <ul>
+            <li>Every button goes to the <b>official free site</b> — this page hosts no files.</li>
+            <li>“Free tier” sites may offer paid extras — the free part is clearly used here.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Talk to us</p>
+        <h2>Talk to StudyHub.</h2>
+        <p class="muted">Suggestion for a free site? A broken link? Message us below.</p>
+      </div>
+      <form id="contactForm" class="panel contact-form" novalidate>
+        <label class="field">Your name <input id="cName" type="text" placeholder="e.g. Aarav" required></label>
+        <label class="field">Email <input id="cEmail" type="email" placeholder="you@example.com" required></label>
+        <label class="field">Topic
+          <select id="cTopic">
+            <option>Suggest a free site</option><option>Report a broken link</option><option>Study help</option><option>Something else</option>
+          </select>
+        </label>
+        <label class="field">Message <textarea id="cMsg" rows="4" maxlength="500" placeholder="Write your message (max 500 characters)…" required></textarea></label>
+        <button class="btn primary big" type="submit">Send Message</button>
+        <p id="contactStatus" class="result" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <footer>
-    <p><b>📚 StudyHub</b> — a curated bookmark page for free study websites, with study tools built in. Every button links to the official site.</p>
-    <p class="muted">Minimal &amp; clean. The tools on this page work offline; the linked study sites need internet.</p>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p><b>📚 StudyHub</b></p>
+        <p class="muted small">A clearer next step for every day of your study journey.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#tools">Study Tools</a><a href="#browse">Free Sites</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <p class="muted small footer-line">© <span id="year">2026</span> StudyHub · A curated bookmark page — every button links to the official free site. Minimal &amp; clean, works offline as a page.</p>
   </footer>
 
   <dialog id="detailModal" aria-labelledby="modalTitle">
@@ -148,5 +320,6 @@
 
   <script src="assets/app.js"></script>
   <script src="assets/tools.js"></script>
+  <script src="assets/page.js"></script>
 </body>
 </html>

@@ -3,7 +3,10 @@
 A minimal, clean, dependency-free website for students: free study websites
 (NCERT PDFs, Khan Academy, Physics Wallah, PhET…) **plus study tools that
 work right inside the page** — Pomodoro timer, percentage/CGPA calculator,
-and flashcards. Sister site to FreeTools Hub and PlayTV Hub.
+and flashcards. Full landing-page sections at a professional level: hero
+with phone mockup, comparison table, features grid, student reviews,
+pricing, FAQ, contact form, Terms & Privacy pages. Sister site to
+FreeTools Hub and PlayTV Hub.
 
 ## How to open it
 
@@ -29,6 +32,9 @@ py -m http.server 8000
 - 🆓 “Truly 100% free” filter (some tools are labelled “Free tier”)
 - ⭐ Favourites (localStorage), detail pop-ups, sort options
 - ☀️🌙 Light / dark theme toggle · 📱 responsive · ♿ keyboard accessible
+- 🏆 Pro landing sections: Why StudyHub comparison table, 6-feature grid,
+  student love cards, Free-vs-Paid pricing, FAQ accordion, contact form,
+  Terms & Privacy pages, scroll-reveal animations
 
 ## Structure
 
