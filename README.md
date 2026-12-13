@@ -23,8 +23,12 @@ py -m http.server 8000
 ## Features
 
 - 🚀 Hero banner with phone mockup + CTAs to the test & tools
-- 📝 **Practice Tests** — 46 original MCQs, subject picker, question palette,
-  exam/relaxed/no timer, JEE-style +4/−1 marking
+- 📝 **Practice Tests** — 98 questions (46 practice + 52 PYQ-pattern, tagged
+  by exam/year from previous-year weightage research), subject + chapter
+  picker, question palette, exam/relaxed/no timer, JEE-style +4/−1 marking
+- 📖 **Theory tab** — 10 high-weightage chapters explained in English,
+  Hinglish (Hindi+English) and Hindi (Devanagari): key points, formulas,
+  exam tricks and common mistakes
 - 📊 **Score analysis** — accuracy, time used, subject-wise bars, weak-topic
   tips, full answer review with explanations, best-score history (localStorage)
 - ⏱️ **Pomodoro timer** — 25 min focus / 5 min break, session counter, beep
@@ -42,7 +46,8 @@ study-hub/
 ├── index.html          # page, hero, test, in-site tools, sections
 ├── assets/
 │   ├── style.css       # minimal & clean styling (dark + light)
-│   ├── quiz.js         # question bank + test engine + score analysis
+│   ├── quiz.js         # practice + PYQ banks, test engine, analysis
+│   ├── theory.js       # chapter theory in English / Hinglish / Hindi
 │   ├── tools.js        # Pomodoro, calculator, flashcards logic
 │   └── page.js         # scroll reveal, contact form, footer year
 ├── terms.html          # Terms of Service

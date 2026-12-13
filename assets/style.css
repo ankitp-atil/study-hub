@@ -316,6 +316,19 @@ body.light .x{color:#c93a32}
 .review-line.expl{color:var(--text)}
 @media (max-width:820px){ .exam-layout{grid-template-columns:1fr} .palette-box{order:2} }
 
+/* ===== Theory tab ===== */
+.theory-panel{max-width:860px;margin:0 auto}
+.theory-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;align-items:end}
+.lang-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg2)}
+.lang-btn{flex:1;border:none;background:transparent;color:var(--muted);padding:.6rem .5rem;font:inherit;font-weight:700;cursor:pointer;font-size:.9rem}
+.lang-btn.active{background:var(--accent);color:var(--accent-text)}
+.theory-points{margin:.8rem 0 1.1rem;padding-left:1.25rem;color:var(--muted)}
+.theory-points li{margin:.5rem 0}
+.theory-points b{color:var(--text)}
+.theory-box{background:var(--accent);color:var(--accent-text);border-radius:12px;padding:.9rem 1.1rem;font-weight:700;margin:0 0 .9rem}
+.theory-trick{border:1px dashed var(--border);border-radius:12px;padding:.8rem 1rem;color:var(--muted);margin:0 0 1.1rem}
+.theory-trick b{color:var(--text)}
+
 @media (max-width:900px){
   .hero-pro-grid{grid-template-columns:1fr}
   .phone-wrap{order:2}

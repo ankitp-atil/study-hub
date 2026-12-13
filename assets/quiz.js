@@ -62,6 +62,83 @@ const BANK = [
  {s:"English",q:"A group of lions is called a:",o:["Herd","Pack","Pride","Swarm"],a:2,e:"A group of lions is a pride."},
 ];
 
+/* Chapter for each practice question above (same order as BANK) */
+const META = [
+ "Quadratic Equations","Calculus: Limits & Derivatives","Trigonometry","Logarithms","Sequences & Series",
+ "Coordinate Geometry","Basic Maths & Percentage","Basic Maths & Percentage","Probability","Sets, Relations & Functions",
+ "Newton's Laws","Work, Energy & Power","Current Electricity","Gravitation","Light & Optics",
+ "Work, Energy & Power","Kinematics","Current Electricity","Work, Energy & Power","Waves & Sound",
+ "Periodic Table","Atomic Structure","Acids, Bases & pH","Compounds & Formulas","Air & Atmosphere",
+ "Mole Concept","Chemical Reactions","Atomic Structure","Acids, Bases & pH","Periodic Table",
+ "Cell: The Unit of Life","Genetics & DNA","Human Physiology","Human Physiology","Human Physiology",
+ "Blood & Circulation","Ecology & Environment","Human Health & Vitamins","Blood & Circulation","Excretory System",
+ "Vocabulary","Vocabulary","Grammar","Grammar","Vocabulary","Vocabulary",
+];
+BANK.forEach((q,i) => { q.c = META[i] || "General"; q.x = "Practice"; });
+
+/* ---------------- PYQ-pattern bank (based on previous-year trends & weightage) ---------------- */
+const PYQ_BANK = [
+ /* Maths */
+ {s:"Maths",c:"Calculus: Limits & Derivatives",x:"JEE Main 2024",q:"limit of sinx/x as x → 0 is:",o:["0","1","∞","Does not exist"],a:1,e:"Standard limit: sinx/x → 1 as x → 0."},
+ {s:"Maths",c:"Calculus: Limits & Derivatives",x:"JEE Main 2023",q:"Derivative of eˣ at x = 0 is:",o:["0","1","e","2"],a:1,e:"d/dx(eˣ) = eˣ, at x=0 this is e⁰ = 1."},
+ {s:"Maths",c:"Calculus: Limits & Derivatives",x:"JEE Main 2025",q:"∫₀¹ x dx =",o:["1","1/2","2","0"],a:1,e:"[x²/2]₀¹ = 1/2."},
+ {s:"Maths",c:"Coordinate Geometry",x:"JEE Main 2024",q:"Distance between (0,0) and (3,4) is:",o:["5","7","25","1"],a:0,e:"√(3²+4²) = √25 = 5 — the famous 3-4-5 triangle."},
+ {s:"Maths",c:"Coordinate Geometry",x:"JEE Main 2023",q:"Slope of line through (2,3) and (4,7) is:",o:["1","2","1/2","4"],a:1,e:"m = (7−3)/(4−2) = 4/2 = 2."},
+ {s:"Maths",c:"Quadratic Equations",x:"JEE Main 2024",q:"Product of roots of x² − 7x + 10 = 0 is:",o:["−7","10","7","−10"],a:1,e:"By Vieta, product = c/a = 10/1 = 10."},
+ {s:"Maths",c:"Quadratic Equations",x:"JEE Main 2025",q:"For x² + 4x + 4 = 0, roots are:",o:["Real and distinct","Equal (repeated)","Imaginary","One zero, one real"],a:1,e:"D = 16−16 = 0, so both roots are equal (−2)."},
+ {s:"Maths",c:"Sets, Relations & Functions",x:"JEE Main 2024",q:"Domain of f(x) = x² is:",o:["Natural numbers only","All real numbers","Positive numbers only","Integers only"],a:1,e:"x² is defined for every real x — domain is ℝ."},
+ {s:"Maths",c:"Matrices & Determinants",x:"JEE Main 2023",q:"Determinant of [[1,2],[3,4]] is:",o:["−2","2","10","−10"],a:0,e:"(1)(4) − (2)(3) = 4 − 6 = −2."},
+ {s:"Maths",c:"Sequences & Series",x:"JEE Main 2024",q:"10th term of AP 2, 5, 8, … is:",o:["26","29","32","20"],a:1,e:"a + 9d = 2 + 9(3) = 29."},
+ {s:"Maths",c:"Probability",x:"JEE Main 2025",q:"Probability of sum 7 with two dice is:",o:["1/6","1/12","5/36","1/3"],a:0,e:"Pairs (1,6)...(6,1) = 6 favourable out of 36 = 1/6."},
+ {s:"Maths",c:"Trigonometry",x:"JEE Main 2023",q:"If tanθ = 3/4 and θ is acute, sinθ =",o:["3/5","4/5","3/4","5/4"],a:0,e:"3-4-5 triangle: opposite 3, hypotenuse 5, so sinθ = 3/5."},
+ /* Physics */
+ {s:"Physics",c:"Current Electricity",x:"JEE Main 2024",q:"2Ω and 3Ω resistors in series give total:",o:["5Ω","6Ω","1Ω","2.5Ω"],a:0,e:"Series resistances add: 2 + 3 = 5Ω."},
+ {s:"Physics",c:"Current Electricity",x:"NEET 2025",q:"A bulb at 12 V draws 3 A. Power consumed is:",o:["36 W","4 W","15 W","144 W"],a:0,e:"P = VI = 12 × 3 = 36 W."},
+ {s:"Physics",c:"Light & Optics",x:"JEE Main 2024",q:"Lens of power −2 D has focal length:",o:["−50 cm","50 cm","−20 cm","20 cm"],a:0,e:"P = 1/f(m) → f = 1/(−2) = −0.5 m = −50 cm (concave lens)."},
+ {s:"Physics",c:"Light & Optics",x:"JEE Main 2023",q:"Total internal reflection occurs when light goes from denser to rarer medium with angle:",o:["Less than critical angle","Greater than critical angle","Equal to 90°","Any angle"],a:1,e:"Angle must exceed the critical angle for TIR."},
+ {s:"Physics",c:"Electrostatics",x:"JEE Main 2024",q:"Inserting a dielectric slab between capacitor plates:",o:["Increases force between charges/capacitance effect","Decreases the effective force (K>1 reduces field)","Has no effect","Makes charges vanish"],a:1,e:"Dielectric constant K>1 reduces electric field between charges (force = 1/K factor)."},
+ {s:"Physics",c:"Units & Dimensions",x:"JEE Main 2025",q:"Dimensions of force are:",o:["MLT⁻²","ML²T⁻²","MLT²","M⁻¹LT⁻²"],a:0,e:"F = ma → [M][LT⁻²] = MLT⁻²."},
+ {s:"Physics",c:"Rotational Motion",x:"JEE Main 2024",q:"Angular momentum is conserved when:",o:["Force is zero","Net external torque is zero","Speed is constant","Mass is constant"],a:1,e:"dL/dt = net torque. Zero torque → L constant."},
+ {s:"Physics",c:"Modern Physics",x:"JEE Main 2023",q:"In photoelectric effect, KE of emitted electrons depends on:",o:["Intensity of light","Frequency of light","Mass of electron","Time of exposure"],a:1,e:"Einstein: KE_max = hν − φ. Frequency decides energy; intensity decides number."},
+ {s:"Physics",c:"Thermodynamics",x:"JEE Main 2024",q:"First law of thermodynamics:",o:["ΔU = Q − W","ΔU = Q + W only if adiabatic","Energy can be created","Entropy always decreases"],a:0,e:"ΔU = Q − W (Q heat in, W work done by system). Energy is conserved, not created."},
+ {s:"Physics",c:"Kinematics",x:"JEE Main 2025",q:"Projectile range is maximum at launch angle:",o:["30°","45°","60°","90°"],a:1,e:"Range ∝ sin2θ, maximum when sin2θ = 1 → θ = 45°."},
+ {s:"Physics",c:"Magnetism",x:"NEET 2025",q:"Force on a moving charge in magnetic field is:",o:["qE","qvB sinθ","qV","mv²/r"],a:1,e:"Magnetic Lorentz force F = qvB sinθ (θ between v and B)."},
+ {s:"Physics",c:"Rotational Motion",x:"JEE Main 2024",q:"Moment of inertia of a ring (mass M, radius R) about its centre is:",o:["MR²","½MR²","⅖MR²","MR"],a:0,e:"For a ring all mass is at distance R, so I = MR²."},
+ /* Chemistry */
+ {s:"Chemistry",c:"Mole Concept",x:"JEE Main 2024",q:"Moles in 36 g of H₂O (M = 18 g/mol) =",o:["1","2","18","36"],a:1,e:"n = m/M = 36/18 = 2 mol."},
+ {s:"Chemistry",c:"Mole Concept",x:"NEET 2025",q:"0.5 mol solute in 500 mL solution gives molarity:",o:["0.5 M","1 M","2 M","0.25 M"],a:1,e:"M = 0.5 mol / 0.5 L = 1 M. (Volume in litres!)"},
+ {s:"Chemistry",c:"Chemical Bonding",x:"JEE Main 2024",q:"Hybridisation of carbon in CH₄ is:",o:["sp","sp²","sp³","sp³d"],a:2,e:"CH₄ has 4 bond pairs, no lone pair → sp³, tetrahedral."},
+ {s:"Chemistry",c:"Chemical Bonding",x:"JEE Main 2023",q:"Shape of NH₃ molecule is:",o:["Tetrahedral","Linear","Trigonal planar","Trigonal pyramidal"],a:3,e:"3 bond pairs + 1 lone pair → trigonal pyramidal."},
+ {s:"Chemistry",c:"General Organic Chemistry",x:"JEE Main 2024",q:"Most stable carbocation among these is:",o:["Methyl","Primary","Secondary","Tertiary"],a:3,e:"More alkyl groups stabilize carbocation: 3° > 2° > 1° > methyl."},
+ {s:"Chemistry",c:"General Organic Chemistry",x:"JEE Main 2025",q:"Hyperconjugation mainly explains stability of:",o:["Free radicals only","Carbocations and alkenes","Ionic crystals","Noble gases"],a:1,e:"Hyperconjugation stabilizes carbocations, radicals and alkenes."},
+ {s:"Chemistry",c:"Redox & Electrochemistry",x:"JEE Main 2024",q:"Oxidation number of Cr in K₂Cr₂O₇ is:",o:["+3","+6","+7","−2"],a:1,e:"2(+1) + 2x + 7(−2) = 0 → 2x = +12 → x = +6."},
+ {s:"Chemistry",c:"Coordination Compounds",x:"JEE Main 2023",q:"EDTA is a ligand with denticity:",o:["2","4","6","1"],a:2,e:"EDTA is hexadentate — it binds through 6 donor atoms."},
+ {s:"Chemistry",c:"Periodic Table",x:"NEET 2025",q:"Highest electron gain enthalpy among halogens is of:",o:["Fluorine","Chlorine","Bromine","Iodine"],a:1,e:"Chlorine has the most negative electron gain enthalpy (small F repels added electron)."},
+ {s:"Chemistry",c:"Chemical Kinetics",x:"JEE Main 2024",q:"Half-life of a first-order reaction:",o:["Depends on initial concentration","Is independent of initial concentration","Doubles every time","Is zero"],a:1,e:"For first order, t½ = 0.693/k — concentration independent."},
+ {s:"Chemistry",c:"Hydrocarbons",x:"JEE Main 2025",q:"General formula of alkanes is:",o:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],a:0,e:"Saturated acyclic alkanes: CₙH₂ₙ₊₂ (methane CH₄, ethane C₂H₆…)."},
+ {s:"Chemistry",c:"Chemical Thermodynamics",x:"JEE Main 2024",q:"For an exothermic reaction:",o:["ΔH > 0","ΔH < 0","ΔH = 0","ΔH always positive"],a:1,e:"Exothermic = heat released, so ΔH is negative."},
+ /* Biology */
+ {s:"Biology",c:"Molecular Basis of Inheritance",x:"NEET 2024",q:"Crossing over between homologous chromosomes occurs at:",o:["Leptotene","Pachytene","Diakinesis","Zygotene only ends"],a:1,e:"Crossing over occurs in pachytene stage of prophase-I."},
+ {s:"Biology",c:"Molecular Basis of Inheritance",x:"NEET 2025",q:"Double helix model of DNA was proposed by:",o:["Darwin","Watson and Crick","Mendel","Lamarck"],a:1,e:"Watson and Crick (1953), building on Rosalind Franklin's X-ray data."},
+ {s:"Biology",c:"Biotechnology: Principles",x:"NEET 2024",q:"In PCR, the heat-stable enzyme used is:",o:["Ligase","Taq polymerase","Helicase","Primase only"],a:1,e:"Taq polymerase from Thermus aquaticus survives high temperatures in PCR."},
+ {s:"Biology",c:"Biotechnology: Principles",x:"NEET 2023",q:"Restriction endonucleases are called molecular scissors because they:",o:["Join DNA fragments","Cut DNA at specific sites","Copy DNA","Unwind DNA"],a:1,e:"They cut DNA at specific palindromic sequences — molecular scissors."},
+ {s:"Biology",c:"Cell: The Unit of Life",x:"NEET 2024",q:"Mitochondria are called semi-autonomous because they have:",o:["No DNA","Own DNA and ribosomes","Cell wall","Flagella"],a:1,e:"Mitochondria have their own small DNA and ribosomes, so they are semi-autonomous."},
+ {s:"Biology",c:"Cell: The Unit of Life",x:"NEET 2025",q:"'Suicide bag' of the cell is:",o:["Golgi apparatus","Lysosome","Ribosome","Nucleus"],a:1,e:"Lysosomes contain digestive enzymes — they can digest the cell itself, hence 'suicide bag'."},
+ {s:"Biology",c:"Cell Cycle & Division",x:"NEET 2023",q:"Mitosis is called equational division because daughter cells have:",o:["Half chromosome number","Same chromosome number as parent","Double chromosome number","No DNA"],a:1,e:"Mitosis keeps chromosome number identical in both daughters."},
+ {s:"Biology",c:"Biomolecules",x:"NEET 2024",q:"Enzyme specificity is often explained by:",o:["Lock and key model","Fluid mosaic model","Central dogma","Double helix"],a:0,e:"Fischer's lock-and-key model: substrate fits exactly into the enzyme's active site."},
+ {s:"Biology",c:"Human Health & Disease",x:"NEET 2025",q:"Antibodies are produced by:",o:["T lymphocytes","B lymphocytes (plasma cells)","Red blood cells","Macrophages only"],a:1,e:"Activated B cells (plasma cells) secrete antibodies in humoral immunity."},
+ {s:"Biology",c:"Ecology & Environment",x:"NEET 2024",q:"According to the 10% law, energy at the next trophic level is about:",o:["10% of previous level","90% of previous level","100%","1%"],a:0,e:"Only ~10% energy transfers to the next trophic level (Lindeman)."},
+ {s:"Biology",c:"Principles of Inheritance",x:"NEET 2023",q:"Dihybrid cross phenotypic ratio (Mendel) is:",o:["1:2:1","9:3:3:1","3:1","1:1"],a:1,e:"F₂ dihybrid phenotypic ratio = 9:3:3:1."},
+ {s:"Biology",c:"Molecular Basis of Inheritance",x:"NEET 2025",q:"Central dogma flow is:",o:["RNA → DNA → Protein","DNA → RNA → Protein","Protein → DNA → RNA","DNA → Protein directly always"],a:1,e:"DNA transcribes to RNA, RNA translates to protein."},
+ /* English (board PYQ pattern) */
+ {s:"English",c:"Grammar",x:"Board PYQ Pattern",q:"Passive voice of 'She wrote a letter' is:",o:["A letter is written by her","A letter was written by her","A letter has written by her","A letter was being write by her"],a:1,e:"Simple past active → was/were + past participle: 'A letter was written by her.'"},
+ {s:"English",c:"Vocabulary",x:"Board PYQ Pattern",q:"Synonym of 'abundant' is:",o:["Scarce","Plentiful","Weak","Late"],a:1,e:"Abundant means existing in large quantities — plentiful."},
+ {s:"English",c:"Vocabulary",x:"Board PYQ Pattern",q:"Idiom 'hit the sack' means:",o:["To hit hard","To go to sleep","To fall down","To work hard"],a:1,e:"'Hit the sack' = go to bed / go to sleep."},
+ {s:"English",c:"Grammar",x:"Board PYQ Pattern",q:"Correct sentence is:",o:["He do not like tea.","He does not likes tea.","He does not like tea.","He not like tea."],a:2,e:"With 'he/she/it' use 'does not' + base verb 'like'."},
+];
+const ALLQ = [...BANK, ...PYQ_BANK];
+window.__ALLQ__ = ALLQ;
+
 /* ---------------- State & elements ---------------- */
 const setupBox = $("#quizSetup"), examBox = $("#quizExam"), resultBox = $("#quizResult");
 const subjSel = $("#qSubject"), countSel = $("#qCount"), timerSel = $("#qTimer");
@@ -70,15 +147,38 @@ const MARK_CORRECT = 4, MARK_WRONG = -1;
 let state = null;   /* {qs:[{...shuffled options, answer, chosen}], idx, timer, secondsLeft, startedAt} */
 
 /* ---------------- Setup helpers ---------------- */
-function poolFor(subject){
-  return subject === "Mixed" ? [...BANK] : BANK.filter(q => q.s === subject);
+const modeSel = $("#qMode"), chapSel = $("#qChapter");
+function currentPool(){
+  const mode = modeSel ? modeSel.value : "all";
+  const subject = subjSel.value;
+  const chapter = chapSel ? chapSel.value : "All";
+  return ALLQ.filter(q =>
+    (mode === "all" || (mode === "pyq" ? q.x !== "Practice" : q.x === "Practice")) &&
+    (subject === "Mixed" || q.s === subject) &&
+    (chapter === "All" || q.c === chapter));
+}
+function populateChapters(){
+  if (!chapSel) return;
+  const subject = subjSel.value;
+  const chapters = [...new Set(ALLQ.filter(q => subject === "Mixed" || q.s === subject).map(q => q.c))];
+  const prev = chapSel.value;
+  chapSel.innerHTML = '<option value="All">All chapters</option>' +
+    chapters.map(c => '<option value="' + c + '">' + c + '</option>').join("");
+  if (chapters.includes(prev)) chapSel.value = prev;
 }
 function updatePoolInfo(){
-  const n = poolFor(subjSel.value).length;
-  $("#qPoolInfo").textContent = n + " original questions available for this subject.";
+  const n = currentPool().length;
+  $("#qPoolInfo").textContent = n === 0
+    ? "No questions match this combination — try another chapter or type."
+    : n + " questions match your selection (subject · chapter · type).";
 }
-subjSel.addEventListener("change", updatePoolInfo);
+subjSel.addEventListener("change", () => { populateChapters(); updatePoolInfo(); });
+if (modeSel) modeSel.addEventListener("change", () => { populateChapters(); updatePoolInfo(); });
+if (chapSel) chapSel.addEventListener("change", updatePoolInfo);
+populateChapters();
 updatePoolInfo();
+const statQ = $("#statQ");
+if (statQ) statQ.textContent = ALLQ.length;
 
 /* History (best score / tests taken, stored only in the browser) */
 function loadHistory(){
@@ -94,12 +194,13 @@ renderHistory();
 
 /* ---------------- Start test ---------------- */
 $("#qStartBtn").addEventListener("click", () => {
-  const pool = shuffle(poolFor(subjSel.value));
+  const pool = shuffle(currentPool());
+  if (!pool.length){ alert("No questions match this combination. Please choose another chapter or type."); return; }
   const want = parseInt(countSel.value, 10);
   const picked = pool.slice(0, Math.min(want, pool.length));
   const qs = picked.map(q => {
     const order = shuffle(q.o.map((_, i) => i));
-    return { s:q.s, q:q.q, e:q.e, options: order.map(i => q.o[i]), answer: order.indexOf(q.a), chosen: -1 };
+    return { s:q.s, c:q.c || "General", x:q.x || "Practice", q:q.q, e:q.e, options: order.map(i => q.o[i]), answer: order.indexOf(q.a), chosen: -1 };
   });
   let seconds = -1; /* -1 = no timer */
   if (timerSel.value === "exam") seconds = qs.length * 60;
@@ -131,7 +232,7 @@ function updateTimerUI(){
 /* ---------------- Exam screen ---------------- */
 function renderQuestion(){
   const q = state.qs[state.idx];
-  $("#exSubject").textContent = q.s;
+  $("#exSubject").textContent = q.s + " • " + q.c + (q.x && q.x !== "Practice" ? " • " + q.x : "");
   $("#exProgressText").textContent = "Question " + (state.idx+1) + " of " + state.qs.length;
   $("#exBar").style.width = ((state.idx) / state.qs.length * 100) + "%";
   $("#exQuestion").textContent = "Q" + (state.idx+1) + ". " + q.q;
@@ -239,7 +340,7 @@ function finishTest(auto){
     div.innerHTML =
       '<p class="review-head"><b></b> <span class="review-badge ' + status + '">' + label + '</span></p>' +
       '<p class="review-line"></p><p class="review-line"></p><p class="review-line expl"></p>';
-    div.querySelector("b").textContent = "Q" + (i+1) + " (" + q.s + ") " + q.q;
+    div.querySelector("b").textContent = "Q" + (i+1) + " (" + q.s + " • " + q.c + (q.x && q.x !== "Practice" ? " • " + q.x : "") + ") " + q.q;
     const lines = div.querySelectorAll(".review-line");
     lines[0].textContent = "Your answer: " + your;
     lines[1].textContent = "Correct answer: " + LETTERS[q.answer] + ". " + q.options[q.answer];

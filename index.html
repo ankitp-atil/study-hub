@@ -12,7 +12,7 @@
   <header class="topbar">
     <a class="brand" href="#top" aria-label="StudyHub home"><span class="brand-mark">📚</span><span>Study<b>Hub</b></span></a>
     <nav class="topnav" aria-label="Main">
-      <a href="#why">Why StudyHub</a><a href="#test">Practice Test</a><a href="#tools">Study Tools</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#why">Why StudyHub</a><a href="#theory">Theory</a><a href="#test">Practice Test</a><a href="#tools">Study Tools</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
     <button id="themeBtn" class="btn ghost" type="button" aria-label="Toggle light and dark theme">☀️ Theme</button>
     <a class="btn primary nav-cta" href="#test">Start Free Test</a>
@@ -31,7 +31,7 @@
             <a class="btn big" href="#tools">Use Study Tools</a>
           </div>
           <div class="stats left" aria-label="Platform statistics">
-            <span class="stat">📝 <span>46</span> original questions</span>
+            <span class="stat">📝 <span id="statQ">98</span> practice + PYQ questions</span>
             <span class="stat">⏱️ <span>3</span> study tools built in</span>
             <span class="stat">🆓 <span>₹0</span> forever</span>
           </div>
@@ -75,7 +75,7 @@
       </div>
       <div class="choose-grid">
         <a class="choose-card" href="#test"><span class="choose-icon">📝</span><h3>Take a Practice Test</h3><p>Timed MCQs in Maths, Physics, Chemistry, Biology &amp; English with JEE-style marking.</p><span class="choose-link">Start test →</span></a>
-        <a class="choose-card" href="#tools"><span class="choose-icon">🍅</span><h3>Focus Timer</h3><p>25-minute Pomodoro sessions so you study deep without distractions.</p><span class="choose-link">Start timer →</span></a>
+        <a class="choose-card" href="#theory"><span class="choose-icon">📖</span><h3>Chapter Theory</h3><p>Chapter explained simply — in English, Hinglish, or Hindi. Formula, trick &amp; common mistakes.</p><span class="choose-link">Learn theory →</span></a>
         <a class="choose-card" href="#tools"><span class="choose-icon">🧮</span><h3>Calculators</h3><p>Percentage, grade and CGPA-to-% in one click, right inside the page.</p><span class="choose-link">Calculate →</span></a>
         <a class="choose-card" href="#test"><span class="choose-icon">📊</span><h3>Score Analysis</h3><p>Subject-wise performance, accuracy, time used and your weak topics after every test.</p><span class="choose-link">See how it works →</span></a>
       </div>
@@ -108,6 +108,43 @@
       </div>
     </section>
 
+    <!-- ===== THEORY LESSONS (ENGLISH / HINGLISH / HINDI) ===== -->
+    <section id="theory" class="section" data-reveal>
+      <div class="center-head">
+        <p class="eyebrow">Theory tab</p>
+        <h2>📖 Chapter theory, in your language</h2>
+        <p class="muted">Same chapter, three ways: simple English, Hinglish (Hindi + English mix), or pure Hindi. Pick a chapter, learn it, then test yourself below.</p>
+      </div>
+      <div class="panel theory-panel">
+        <div class="theory-controls">
+          <label class="field">Subject
+            <select id="thSubject">
+              <option value="Physics">⚛️ Physics</option>
+              <option value="Chemistry">🧪 Chemistry</option>
+              <option value="Maths">➗ Maths</option>
+              <option value="Biology">🧬 Biology</option>
+            </select>
+          </label>
+          <label class="field">Chapter
+            <select id="thChapter"></select>
+          </label>
+          <div class="field">Language
+            <div class="lang-toggle" role="group" aria-label="Theory language">
+              <button type="button" class="lang-btn" data-lang="en">English</button>
+              <button type="button" class="lang-btn active" data-lang="hinglish">Hinglish 🇮🇳</button>
+              <button type="button" class="lang-btn" data-lang="hindi">हिंदी</button>
+            </div>
+          </div>
+        </div>
+        <h3 id="thTitle"></h3>
+        <ul id="thPoints" class="theory-points"></ul>
+        <div id="thFormula" class="theory-box"></div>
+        <p id="thTrick" class="theory-trick"></p>
+        <p class="muted small" id="thCount"></p>
+        <a class="btn primary" href="#test">Now test this chapter ↓</a>
+      </div>
+    </section>
+
     <!-- ===== PRACTICE TEST (IN-SITE) ===== -->
     <section id="test" class="section" data-reveal>
       <div class="center-head">
@@ -128,6 +165,18 @@
               <option value="Chemistry">🧪 Chemistry</option>
               <option value="Biology">🧬 Biology</option>
               <option value="English">✏️ English</option>
+            </select>
+          </label>
+          <label class="field">Chapter
+            <select id="qChapter">
+              <option value="All">All chapters</option>
+            </select>
+          </label>
+          <label class="field">Question type
+            <select id="qMode">
+              <option value="all" selected>Practice + PYQs (all)</option>
+              <option value="pyq">⭐ PYQs only (previous-year pattern)</option>
+              <option value="practice">📝 Practice questions only</option>
             </select>
           </label>
           <label class="field">Questions
@@ -259,7 +308,7 @@
       <div class="features-grid">
         <article class="feature-card"><div class="choose-icon">📝</div><h3>Practice Tests</h3><p>Timed MCQs across 5 subjects with exam-style question palette and timer.</p></article>
         <article class="feature-card"><div class="choose-icon">📊</div><h3>Score Analysis</h3><p>Accuracy, time used, subject-wise bars and your weak topics after every test.</p></article>
-        <article class="feature-card"><div class="choose-icon">🔍</div><h3>Answer Review</h3><p>Every question revisited with the correct answer and a simple explanation.</p></article>
+        <article class="feature-card"><div class="choose-icon">📖</div><h3>Theory in 3 Languages</h3><p>Chapter theory in English, Hinglish or Hindi — with formulas, exam tricks and common mistakes.</p></article>
         <article class="feature-card"><div class="choose-icon">🍅</div><h3>Focus Timer</h3><p>25-min Pomodoro sessions with a session counter and a break beep.</p></article>
         <article class="feature-card"><div class="choose-icon">🧮</div><h3>Score Calculators</h3><p>Percentage, grade and CGPA-to-% instantly — no formula searching again.</p></article>
         <article class="feature-card"><div class="choose-icon">🃏</div><h3>Flashcards</h3><p>Flip, shuffle and revise key facts from science, maths and English.</p></article>
@@ -323,7 +372,7 @@
         <h2>❓ Frequently asked questions</h2>
         <details class="faq-item"><summary>Is StudyHub really free?</summary><p>Yes. Every test, question and tool on this page is original and free — unlimited tries, no premium version hiding features.</p></details>
         <details class="faq-item"><summary>How does the practice test marking work?</summary><p>JEE style: +4 for a correct answer, −1 for a wrong answer, 0 if you skip. After submitting you get your score, accuracy, time used and subject-wise performance.</p></details>
-        <details class="faq-item"><summary>Which subjects are covered?</summary><p>Maths, Physics, Chemistry, Biology and English — pick one subject or a mixed test. Levels suit Classes 9–12, JEE/NEET basics and board revision.</p></details>
+        <details class="faq-item"><summary>Which subjects and chapters are covered?</summary><p>Maths, Physics, Chemistry, Biology and English — subject-wise and chapter-wise. You can practise normal questions, previous-year (PYQ) pattern questions, or both. Chapter theory is available in English, Hinglish and Hindi.</p></details>
         <details class="faq-item"><summary>Do I need an account?</summary><p>No sign-up at all. Your best scores and test history are saved only in your own browser.</p></details>
         <details class="faq-item"><summary>Does it work offline?</summary><p>Yes — the tests, timer, calculator and flashcards all run in this page, so they work without internet once the page is loaded.</p></details>
       </article>
@@ -375,13 +424,14 @@
         <p class="muted small">A clearer next step for every day of your study journey.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#test">Practice Test</a><a href="#tools">Study Tools</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+        <a href="#theory">Theory</a><a href="#test">Practice Test</a><a href="#tools">Study Tools</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
       </nav>
     </div>
     <p class="muted small footer-line">© <span id="year">2026</span> StudyHub · 100% original content · Tests, timer, calculator &amp; flashcards — all built in, all free.</p>
   </footer>
 
   <script src="assets/tools.js"></script>
+  <script src="assets/theory.js"></script>
   <script src="assets/quiz.js"></script>
   <script src="assets/page.js"></script>
 </body>
