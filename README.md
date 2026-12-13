@@ -1,12 +1,12 @@
 # 📚 StudyHub
 
-A minimal, clean, dependency-free website for students: free study websites
-(NCERT PDFs, Khan Academy, Physics Wallah, PhET…) **plus study tools that
-work right inside the page** — Pomodoro timer, percentage/CGPA calculator,
-and flashcards. Full landing-page sections at a professional level: hero
-with phone mockup, comparison table, features grid, student reviews,
-pricing, FAQ, contact form, Terms & Privacy pages. Sister site to
-FreeTools Hub and PlayTV Hub.
+A minimal, clean, dependency-free website for students with **100% original
+content — no external links**. Timed practice tests (Maths, Physics,
+Chemistry, Biology, English) with score analysis, plus in-site study tools:
+Pomodoro timer, percentage/CGPA calculator, and flashcards. Full
+landing-page sections at a professional level: hero with phone mockup,
+comparison table, features grid, student reviews, pricing, FAQ, contact
+form, Terms & Privacy pages. Sister site to FreeTools Hub and PlayTV Hub.
 
 ## How to open it
 
@@ -22,15 +22,14 @@ py -m http.server 8000
 
 ## Features
 
-- 🚀 Hero banner with live search + “Surprise me”
+- 🚀 Hero banner with phone mockup + CTAs to the test & tools
+- 📝 **Practice Tests** — 46 original MCQs, subject picker, question palette,
+  exam/relaxed/no timer, JEE-style +4/−1 marking
+- 📊 **Score analysis** — accuracy, time used, subject-wise bars, weak-topic
+  tips, full answer review with explanations, best-score history (localStorage)
 - ⏱️ **Pomodoro timer** — 25 min focus / 5 min break, session counter, beep
 - 🧮 **Percentage & CGPA calculator** — marks → %, grade, CGPA × 9.5 → %
 - 🃏 **Flashcards** — built-in science/general deck, flip, prev/next, shuffle
-- 🔍 Live search across names, descriptions, tags and “best for”
-- 🗂️ Category filters: Notes & PDFs, Video Lectures, Maths & Science,
-  English & Exams, Study Apps
-- 🆓 “Truly 100% free” filter (some tools are labelled “Free tier”)
-- ⭐ Favourites (localStorage), detail pop-ups, sort options
 - ☀️🌙 Light / dark theme toggle · 📱 responsive · ♿ keyboard accessible
 - 🏆 Pro landing sections: Why StudyHub comparison table, 6-feature grid,
   student love cards, Free-vs-Paid pricing, FAQ accordion, contact form,
@@ -40,23 +39,26 @@ py -m http.server 8000
 
 ```text
 study-hub/
-├── index.html          # page, hero, in-site tools, catalogue
+├── index.html          # page, hero, test, in-site tools, sections
 ├── assets/
 │   ├── style.css       # minimal & clean styling (dark + light)
-│   ├── app.js          # catalogue data + search/filter/favourite logic
-│   └── tools.js        # Pomodoro, calculator, flashcards logic
+│   ├── quiz.js         # question bank + test engine + score analysis
+│   ├── tools.js        # Pomodoro, calculator, flashcards logic
+│   └── page.js         # scroll reveal, contact form, footer year
+├── terms.html          # Terms of Service
+├── privacy.html        # Privacy Policy
 └── README.md
 ```
 
-## Adding a study site
+## Adding an original question
 
-Add one object to the `TOOLS` array in `assets/app.js`:
+Add one object to the `BANK` array in `assets/quiz.js`:
 
 ```js
-{n:"My Site", u:"https://official-site", c:"Notes & PDFs", t:"Online", p:"free", i:"🛠️",
- d:"One-sentence description.", tags:["tag1","tag2"],
- plat:"Web browser", best:"What it's best for"}
+{s:"Physics", q:"Your question?", o:["Option A","Option B","Option C","Option D"], a:1,
+ e:"One-line explanation of the correct answer."}
 ```
 
-`c` must be one of the categories above. `p:"free"` = truly 100% free ·
-`p:"tier"` = free tier/freemium.
+`s` is the subject (`Maths`, `Physics`, `Chemistry`, `Biology`, `English`).
+`a` is the 0-based index of the correct option. Options are shuffled
+automatically at test start.

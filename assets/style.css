@@ -266,6 +266,56 @@ body.light .x{color:#c93a32}
 .simple-page p,.simple-page li{color:var(--muted)}
 .simple-page b{color:var(--text)}
 
+/* ===== Practice test (in-site quiz) ===== */
+.quiz-setup{display:flex;flex-direction:column;gap:1rem;max-width:860px;margin:0 auto}
+.quiz-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.quiz-setup .btn{align-self:flex-start}
+#quizExam{max-width:980px;margin:0 auto}
+.exam-top{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:.9rem}
+.ex-timer{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ex-timer.danger{color:#e5534b;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.exam-layout{display:grid;grid-template-columns:1fr 230px;gap:1.4rem;margin-top:1.2rem}
+.options{display:flex;flex-direction:column;gap:.6rem;margin:1rem 0 1.2rem}
+.opt{display:flex;align-items:center;gap:.8rem;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:.85rem 1rem;font:inherit;cursor:pointer;width:100%}
+.opt:hover{border-color:var(--muted)}
+.opt.selected{background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-weight:700}
+.opt-letter{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-weight:800;font-size:.85rem}
+.exam-actions{gap:.6rem}
+.exam-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.palette-box{background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;height:fit-content}
+.palette-box h4{margin:0 0 .8rem}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-bottom:.8rem}
+.pal-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:.55rem 0;font:inherit;font-weight:700;cursor:pointer}
+.pal-btn.answered{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.pal-btn.current-btn{outline:2px solid var(--muted);outline-offset:1px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid var(--border);vertical-align:-1px}
+.dot.answered{background:var(--accent)}
+.dot.current{background:var(--card2);outline:2px solid var(--muted)}
+.dot.empty-dot{background:var(--card)}
+#quizResult{max-width:980px;margin:0 auto}
+.result-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin:1rem 0 1.4rem}
+.tile{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+.tile-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile-value{display:block;font-size:1.35rem;font-weight:800;margin-top:.3rem}
+.bar-row{display:grid;grid-template-columns:120px 1fr 64px;gap:.8rem;align-items:center;margin:.55rem 0}
+.bar-track{display:block;height:14px;background:var(--card2);border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:var(--accent)}
+.bar-label{font-weight:700}
+.bar-val{color:var(--muted);font-weight:700;text-align:right}
+.result-note{font-weight:700;margin:1rem 0}
+.review-item{border:1px solid var(--border);border-left-width:5px;border-radius:12px;padding:1rem 1.1rem;margin:.8rem 0;background:var(--card2)}
+.review-item.ok{border-left-color:#3ecf6e}
+.review-item.bad{border-left-color:#e5534b}
+.review-item.skip{border-left-color:var(--border)}
+.review-head{margin:0 0 .4rem}
+.review-badge{font-size:.78rem;font-weight:800;border-radius:999px;padding:.2rem .65rem;border:1px solid var(--border)}
+.review-badge.ok{background:#3ecf6e;color:#06270f;border-color:#3ecf6e}
+.review-badge.bad{background:#e5534b;color:#fff;border-color:#e5534b}
+.review-line{margin:.25rem 0;color:var(--muted);font-size:.94rem}
+.review-line.expl{color:var(--text)}
+@media (max-width:820px){ .exam-layout{grid-template-columns:1fr} .palette-box{order:2} }
+
 @media (max-width:900px){
   .hero-pro-grid{grid-template-columns:1fr}
   .phone-wrap{order:2}
